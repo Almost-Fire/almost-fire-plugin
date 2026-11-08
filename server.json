@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.almostfire/strength-training",
+  "title": "Almost Fire",
+  "description": "Strength training plans for 26 weeks, plus set, meal and progress logging in Almost Fire.",
+  "version": "1.2.0",
+  "websiteUrl": "https://almostfire.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://strength.almostfire.com/api/mcp"
+    }
+  ]
+}

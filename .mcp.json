@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "almost-fire": {
+      "type": "http",
+      "url": "https://strength.almostfire.com/api/mcp"
+    }
+  }
+}

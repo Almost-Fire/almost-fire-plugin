@@ -1,0 +1,25 @@
+{
+  "name": "almost-fire",
+  "displayName": "Almost Fire",
+  "version": "1.3.0",
+  "description": "Make a 26-week strength training plan without an account, then run it with your Almost Fire account: today's session, sets, meals from a photo, and progress.",
+  "author": {
+    "name": "Almost Fire",
+    "email": "hello@almostfire.com",
+    "url": "https://almostfire.com"
+  },
+  "homepage": "https://almostfire.com",
+  "license": "MIT",
+  "keywords": [
+    "strength training",
+    "workout plan",
+    "gym",
+    "weightlifting",
+    "muscle building",
+    "home workout",
+    "exercise",
+    "food log",
+    "calories",
+    "protein"
+  ]
+}
