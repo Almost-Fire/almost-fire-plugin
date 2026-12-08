@@ -21,7 +21,7 @@ It's for adults who want to get stronger in a gym or at home. Each plan carries 
 | Path | What it is |
 |---|---|
 | `.claude-plugin/plugin.json`, `.mcp.json` | The plugin for Claude, and the connector it uses |
-| `plugin.json`, `mcp.json` | The same plugin for ChatGPT, with its listing and review test cases |
+| ChatGPT | The ChatGPT version of this plugin is submitted to OpenAI separately; its manifest lives with the app 
 | `server.json` | The connector's entry in the MCP Registry |
 | `skills/` | Five skills: `start-training`, `coach-like-stoke`, `train-today`, `log-food-from-a-photo`, `weekly-check-in` |
 | `assets/` | The icon and screenshots |
