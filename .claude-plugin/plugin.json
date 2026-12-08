@@ -23,5 +23,9 @@
     "protein"
   ],
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://strength.almostfire.com/privacy"
+  "privacyPolicyUrl": "https://strength.almostfire.com/privacy",
+  "repository": "https://github.com/Almost-Fire/almost-fire-plugin",
+  "documentationUrl": "https://www.almostfire.com/connect",
+  "supportUrl": "https://strength.almostfire.com/support",
+  "termsOfServiceUrl": "https://strength.almostfire.com/terms"
 }
