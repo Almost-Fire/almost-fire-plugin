@@ -24,7 +24,6 @@ It's for adults who want to get stronger in a gym or at home. Each plan carries 
 | ChatGPT | The ChatGPT version of this plugin is submitted to OpenAI separately; its manifest lives with the app 
 | `server.json` | The connector's entry in the MCP Registry |
 | `skills/` | Five skills: `start-training`, `coach-like-stoke`, `train-today`, `log-food-from-a-photo`, `weekly-check-in` |
-| `assets/` | The icon and screenshots |
 
 The skills are instructions only. The plugin runs nothing on your computer: no hooks, scripts or local servers.
 
