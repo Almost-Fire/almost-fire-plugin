@@ -21,5 +21,7 @@
     "food log",
     "calories",
     "protein"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://strength.almostfire.com/privacy"
 }
