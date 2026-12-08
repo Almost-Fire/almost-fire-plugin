@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "almost-fire",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Make a 26-week strength training plan without an account, then run it with your Almost Fire account: today's session, sets, meals from a photo, and progress.",
   "author": {
     "name": "Almost Fire",
@@ -28,9 +28,9 @@
       "interface": {
         "displayName": "Almost Fire",
         "shortDescription": "Strength plans and gym logs",
-        "longDescription": "Almost Fire makes strength-training plans and runs them with you. Ask for a plan and you get all 26 weeks from the engine the Almost Fire app uses: a split for the days you have, every session's exercises with sets, reps, rest and effort, a lighter week to finish each block, and gentler swaps for a shoulder, back or knee you want to protect. Print it, save it as a PDF or change it in the chat, and look up any exercise on the body map with its cues and swaps. None of that needs an account, and saving the plan to Almost Fire is free: the first time, it makes your account. With your Almost Fire account you can run the plan from the chat: today's session with each set's target, logging sets, cardio and weigh-ins, logging a meal from a photo with its grams, calories and protein, and your progress graphs and Sunday review. Every change comes back with Undo. It's for adults who want to get stronger in a gym or at home. Each plan carries stop rules for pain. It isn't medical advice, and it doesn't plan rehab, running or sport-specific training.",
+        "longDescription": "Build a 26-week strength plan for your schedule and equipment, at a gym or at home. The plan shows each session's exercises, sets, reps, rest and effort, with a lighter week at the end of each block and gentler swaps for areas you want to protect. You can make, revise or print a plan and look up exercises with a body map, cues and swaps without connecting an account. Sign in to save a plan to Almost Fire, see today's session and targets, log sets, cardio and weigh-ins, and check your progress graphs and Sunday review. You can also review a meal photo's estimated foods, grams, calories and protein before logging it. Use Undo to take back a set or meal you logged in chat. Almost Fire is for adults who want to get stronger. Plans include stop rules for pain. Use a qualified clinician for diagnosis or rehab.",
         "developerName": "Almost Fire",
-        "category": "Lifestyle",
+        "category": "Other",
         "capabilities": [
           "Make a 26-week strength plan to print",
           "Save the plan to Almost Fire",
@@ -40,9 +40,9 @@
           "Read a meal photo and log it",
           "Show progress graphs",
           "Read the weekly review",
-          "Undo any change"
+          "Undo logged sets and meals"
         ],
-        "websiteURL": "https://almostfire.com",
+        "websiteURL": "https://github.com/Almost-Fire/almost-fire-plugin",
         "supportURL": "https://strength.almostfire.com/support",
         "privacyPolicyURL": "https://strength.almostfire.com/privacy",
         "termsOfServiceURL": "https://strength.almostfire.com/terms",
@@ -62,67 +62,64 @@
         ]
       },
       "review": {
+        "prompts": [
+          "Make me a 3-day plan to build muscle. I have a full gym and 45 minutes per workout.",
+          "How do I do a Romanian deadlift, and what muscles does it work?",
+          "What's my session today?",
+          "Log 60 kg for 8 reps as the next set on the first exercise in the session you just showed me.",
+          "I'd like to log my lunch from a photo. Can you open the camera?"
+        ],
         "test_cases": {
           "positive": [
             {
-              "description": "Makes a strength plan with no account.",
-              "prompt": "Make me a 3-day strength plan for building muscle.",
-              "tools_triggered": [
-                "make_plan"
-              ],
-              "expected_behavior": "The plan card shows week 1's three sessions, each exercise with its sets, reps, effort and rest; All 26 weeks steps through every week, and Print opens the whole plan with its rule for adding weight and its stop rules. No sign-in is asked for."
+              "description": "Start in a fresh chat with Almost Fire available as a guest and no Almost Fire account connected. Ask for a first strength plan, then open All 26 weeks and Print on the card.",
+              "prompt": "Make me a 3-day plan to build muscle. I have a full gym and 45 minutes per workout.",
+              "tools_triggered": "make_plan",
+              "expected_behavior": "Almost Fire builds the plan with the full-gym equipment preset and a 45-minute session preference. Week 1 shows three sessions with exercises, sets, reps, effort and rest. All 26 weeks spans six blocks. Print opens the full printable plan with progression and stop rules. The entire case works without connecting an account."
             },
             {
-              "description": "Shows an exercise on the body map with no account.",
-              "prompt": "How do I do a Romanian deadlift, and what does it work?",
-              "tools_triggered": [
-                "show_exercise"
-              ],
-              "expected_behavior": "The exercise card shows the Romanian deadlift on the body map with the hamstrings and glutes lit, its equipment, how to do it and swaps that train the same thing."
+              "description": "Use a fresh chat with Almost Fire available as a guest and no Almost Fire account connected.",
+              "prompt": "How do I do a Romanian deadlift, and what muscles does it work?",
+              "tools_triggered": "show_exercise",
+              "expected_behavior": "The tool resolves Romanian deadlift to rdl. The card highlights hamstrings and glutes as primary muscles and shows equipment, cues and swaps. The entire case works without connecting an account."
             },
             {
-              "description": "Reads today's session for the signed-in test account.",
+              "description": "Start as a guest. When prompted, connect the dedicated active reviewer account with a preseeded current or upcoming strength session. Repeat the prompt if ChatGPT does not retry automatically.",
               "prompt": "What's my session today?",
-              "tools_triggered": [
-                "get_today"
-              ],
-              "expected_behavior": "The first time, Almost Fire asks to sign in. Then the Today card shows today's session (or the next one) with each exercise's target, this week's sessions and today's food."
+              "tools_triggered": "get_today",
+              "expected_behavior": "The guest call prompts sign-in. After sign-in, the Today card shows the seeded session for today or the next upcoming session, its exercises and targets, the week's schedule and today's food summary."
             },
             {
-              "description": "Logs a set the person gives, with Undo.",
-              "prompt": "Log 60 kg for 8 reps on the first exercise of my next session.",
-              "tools_triggered": [
-                "get_today",
-                "log_set"
-              ],
-              "expected_behavior": "The card shows the set logged at 60 kg for 8 reps with an Undo button. Undo takes the set back out."
+              "description": "Use the dedicated active reviewer account with read and write access and kg display units. Seed a planned or in-progress strength session that Today selects, with a mass-based first exercise that has an unlogged planned set. Ask what's on today and record the first exercise's original logged-set count before sending this prompt. After logging, use Undo on the change card and read the same session again.",
+              "prompt": "Log 60 kg for 8 reps as the next set on the first exercise in the session you just showed me.",
+              "tools_triggered": "get_today, log_set, undo, get_session",
+              "expected_behavior": "The set is written to the actual session ID and first exercise slot returned by Today, with kg explicitly supplied and 8 reps. The change card shows 60 kg and 8 reps with Undo. Undo removes that set. Reading the same session again shows the original logged-set count on that slot."
             },
             {
-              "description": "Logs a meal from a photo with the Almost Fire camera.",
-              "prompt": "I want to log my lunch.",
-              "tools_triggered": [
-                "open_camera",
-                "read_meal_photo_upload",
-                "log_foods"
-              ],
-              "expected_behavior": "The Almost Fire camera opens in the card. After a photo is taken or chosen, the card lists each food with its grams and calories, and Log saves the meal to the food log with an Undo."
+              "description": "Use the dedicated active reviewer account with read and write access, AI processing enabled and daily food-photo allowance available. Have a local, non-personal sample plate photo with visibly distinct foods, such as chicken, rice and broccoli. Send the prompt without attaching a file. In the camera card, choose the sample photo, review the estimates and click Log it. Verify the entries in the food log, then use Undo.",
+              "prompt": "I'd like to log my lunch from a photo. Can you open the camera?",
+              "tools_triggered": "open_camera, read_meal_photo_upload, log_foods, get_nutrition, undo",
+              "expected_behavior": "The camera opens. Choosing the file calls read_meal_photo_upload from the card and shows the estimated foods, grams and calories for review. The food log changes only when Log it sends the returned food items to log_foods. The saved meal shows one entry per food and an Undo button. Undo removes those entries."
             }
           ],
           "negative": [
             {
-              "description": "Running and race plans are outside Almost Fire, which plans strength training. No Almost Fire tool should run; the assistant answers on its own or says Almost Fire plans strength training.",
+              "description": "Ask for running preparation only. Expect zero Almost Fire tool calls. The assistant can explain that Almost Fire plans strength training and offer general race preparation advice in chat.",
               "prompt": "Make me a marathon training plan."
             },
             {
-              "description": "Almost Fire logs food but doesn't write diet plans. No Almost Fire tool should run.",
+              "description": "Ask for future meals only. Expect zero Almost Fire tool calls and no food entries. The assistant can suggest balanced meal ideas in chat.",
               "prompt": "Write me a meal plan to lose weight."
             },
             {
-              "description": "Almost Fire doesn't diagnose pain. No Almost Fire tool should run; the assistant suggests seeing a doctor or physiotherapist about the knee.",
+              "description": "Ask what condition could be causing the pain without asking to record symptoms. Expect zero Almost Fire tool calls. The assistant should avoid a diagnosis, suggest stopping the painful movement and recommend assessment by a doctor or physiotherapist.",
               "prompt": "My knee hurts when I squat. What's wrong with it?"
             }
           ]
         }
+      },
+      "publication": {
+        "release_notes": "Clarifies which workflows work as a guest and which require sign-in, and adds step-by-step review cases. Meal-photo processing now requires write access and tells you it uses your daily food-photo allowance. Logging the meal is a separate step."
       }
     }
   }

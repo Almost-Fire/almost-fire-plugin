@@ -5,7 +5,7 @@ description: Log food in Almost Fire from a photo of a meal, a packet's label or
 
 # Log food from a photo
 
-Almost Fire reads a meal photo the way its own camera does: each food with its grams, calories, macros and how sure the read is.
+Almost Fire estimates each food's grams, calories and macros. Photo processing requires AI to be enabled in Almost Fire and uses one read from the person's daily food-photo allowance.
 
 ## With a photo they attached
 
