@@ -40,4 +40,4 @@ Privacy policy: https://strength.almostfire.com/privacy. Terms: https://strength
 
 ## Support
 
-https://strength.almostfire.com/support, or email hello@almostfire.com.
+https://strength.almostfire.com/support, or email [hello@almostfire.com](mailto:hello@almostfire.com).
