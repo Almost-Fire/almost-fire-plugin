@@ -27,6 +27,15 @@ It's for adults who want to get stronger in a gym or at home. Each plan carries 
 
 The skills are instructions only. The plugin runs nothing on your computer: no hooks, scripts or local servers.
 
+## What the tools can change
+
+Most tools only read. These change your own Almost Fire account, only when you ask, and each change comes back with Undo:
+
+- **Add or edit:** `save_plan` (saves a plan to your account, making the account the first time), `log_set`, `edit_set`, `log_cardio`, `log_weight`, `log_foods`, `record_checkin`, `move_session`, `swap_exercise`, `update_session`, `set_training_days`.
+- **Delete:** `delete_set` removes one logged set and `delete_food_entry` removes one food-log entry. `undo` and `undo_review_change` take back a change made in the chat.
+
+No tool sends messages or email, posts or publishes anything, takes or makes payments, or changes who can see or sign in to your account.
+
 ## What it connects to and sends
 
 The plugin connects to one server, `https://strength.almostfire.com/api/mcp`, run by Almost Fire.
