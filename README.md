@@ -4,7 +4,7 @@
 
 Almost Fire makes strength-training plans and runs them with you. Ask for a plan and you get all 26 weeks from the engine the Almost Fire app uses: a split for the days you have, every session's exercises with sets, reps, rest and effort, a lighter week to finish each block, and gentler swaps for a shoulder, back or knee you want to protect. Print it, save it as a PDF or change it in the chat, and look up any exercise on the body map with its cues and swaps. None of that needs an account, and saving the plan to Almost Fire is free: the first time, it makes your account.
 
-With your Almost Fire account you can run the plan from the chat: today's session with each set's target, logging sets, cardio and weigh-ins, logging a meal from a photo with its grams, calories and protein, and your progress graphs and Sunday review. Every change comes back with Undo.
+With your Almost Fire account you can run the plan from the chat: today's session with each set's target, logging sets, cardio and weigh-ins, logging a meal from a photo with its grams, calories and protein, and your progress graphs and Sunday review. Most changes come back with Undo.
 
 It's for adults who want to get stronger in a gym or at home. Each plan carries stop rules for pain. It isn't medical advice, and it doesn't plan rehab, running or sport-specific training.
 
@@ -29,12 +29,15 @@ The skills are instructions only. The plugin runs nothing on your computer: no h
 
 ## What the tools can change
 
-Most tools only read. These change your own Almost Fire account, only when you ask, and each change comes back with Undo:
+Most tools only read. These change your own Almost Fire account, only when you ask:
 
-- **Add or edit:** `save_plan` (saves a plan to your account, making the account the first time), `log_set`, `edit_set`, `log_cardio`, `log_weight`, `log_foods`, `record_checkin`, `move_session`, `swap_exercise`, `update_session`, `set_training_days`.
-- **Delete:** `delete_set` removes one logged set and `delete_food_entry` removes one food-log entry. `undo` and `undo_review_change` take back a change made in the chat.
+- **Save:** `save_plan` asks you to sign in or make a free Almost Fire account, then saves the plan to it.
+- **Add or edit:** `log_set`, `edit_set`, `log_cardio`, `log_weight`, `log_foods`, `record_checkin`, `move_session`, `swap_exercise`, `update_session`, `set_training_days`.
+- **Delete:** `delete_set` removes one logged set and `delete_food_entry` removes one food-log entry.
+- **Read a meal photo:** `read_meal_photo` sends the photo you share to Almost Fire's AI model providers (named in the privacy policy) to estimate the food, and uses your daily photo allowance.
+- **Undo:** `undo` and `undo_review_change` take back a change made in the chat. Most changes come back with Undo; a saved plan doesn't.
 
-No tool sends messages or email, posts or publishes anything, takes or makes payments, or changes who can see or sign in to your account.
+No tool sends messages or email, posts anything publicly, or takes payments.
 
 ## What it connects to and sends
 
@@ -42,7 +45,7 @@ The plugin connects to one server, `https://strength.almostfire.com/api/mcp`, ru
 
 - Without an account, a plan request sends the answers you give (days a week, goal, equipment, anything to protect) and an exercise lookup sends the exercise's name. Almost Fire doesn't keep them.
 - With your account, the connector reads and changes only your own Almost Fire account, after you sign in to Almost Fire and allow the app. What you ask for (your plan, sessions, sets, food, weigh-ins and progress, and the meal photos you send) goes to ChatGPT or Claude to answer you. Apple Health numbers never go.
-- Meal photos are read the same way the Almost Fire app reads them.
+- Meal photos you share are read by Almost Fire's AI model providers, the same way the Almost Fire app reads them.
 - Disconnect Almost Fire in ChatGPT's or Claude's settings at any time.
 
 Privacy policy: https://strength.almostfire.com/privacy. Terms: https://strength.almostfire.com/terms.
