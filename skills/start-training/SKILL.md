@@ -1,6 +1,6 @@
 ---
 name: start-training
-description: Start someone new on Almost Fire with a strength plan. Use right after the plugin is installed, or when someone without an Almost Fire account wants a plan, asks how to start lifting, or asks what Almost Fire is.
+description: Start someone new on Almost Fire with a strength plan. Use when someone first adds Almost Fire, or when someone without an Almost Fire account wants a plan, asks how to start lifting, or asks what Almost Fire is.
 ---
 
 # Start training

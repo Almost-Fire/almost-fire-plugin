@@ -16,13 +16,9 @@ It's for adults who want to get stronger in a gym or at home. Each plan carries 
 - "Log 60 kg for 8 reps on bench."
 - "Log my lunch from a photo."
 
-## What's in this folder
+## What's in this plugin
 
-| Path | What it is |
-|---|---|
-| `.claude-plugin/plugin.json`, `.mcp.json` | The plugin for Claude, and the connector it uses |
-| ChatGPT | The ChatGPT version of this plugin is submitted to OpenAI separately; its manifest lives with the app 
-| `skills/` | Five skills: `start-training`, `coach-like-stoke`, `train-today`, `log-food-from-a-photo`, `weekly-check-in` |
+The Almost Fire connector and five skills: `start-training`, `coach-like-stoke`, `train-today`, `log-food-from-a-photo` and `weekly-check-in`. The ChatGPT version is submitted to OpenAI separately.
 
 The skills are instructions only. The plugin runs nothing on your computer.
 
