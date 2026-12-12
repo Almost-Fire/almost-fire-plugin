@@ -22,22 +22,20 @@ It's for adults who want to get stronger in a gym or at home. Each plan carries 
 |---|---|
 | `.claude-plugin/plugin.json`, `.mcp.json` | The plugin for Claude, and the connector it uses |
 | ChatGPT | The ChatGPT version of this plugin is submitted to OpenAI separately; its manifest lives with the app 
-| `server.json` | The connector's entry in the MCP Registry |
 | `skills/` | Five skills: `start-training`, `coach-like-stoke`, `train-today`, `log-food-from-a-photo`, `weekly-check-in` |
 
-The skills are instructions only. The plugin runs nothing on your computer: no hooks, scripts or local servers.
+The skills are instructions only. The plugin runs nothing on your computer.
 
-## What the tools can change
+## What the tools can do
 
-Most tools only read. These change your own Almost Fire account, only when you ask:
+Most tools only read your own Almost Fire account. In plain words, here is every tool that does more, and only when you ask:
 
-- **Save:** `save_plan` asks you to sign in or make a free Almost Fire account, then saves the plan to it.
-- **Add or edit:** `log_set`, `edit_set`, `log_cardio`, `log_weight`, `log_foods`, `record_checkin`, `move_session`, `swap_exercise`, `update_session`, `set_training_days`.
-- **Delete:** `delete_set` removes one logged set and `delete_food_entry` removes one food-log entry.
-- **Read a meal photo:** `read_meal_photo` sends the photo you share to Almost Fire's AI model providers (named in the privacy policy) to estimate the food, and uses your daily photo allowance.
-- **Undo:** `undo` and `undo_review_change` take back a change made in the chat. Most changes come back with Undo; a saved plan doesn't.
-
-No tool sends messages or email, posts anything publicly, or takes payments.
+- **Send:** `read_meal_photo` sends the meal photo you share to Almost Fire's AI model providers (named in the privacy policy) to estimate the food, and uses your daily photo allowance. No tool sends messages or email.
+- **Publish:** none. No tool posts or shares anything publicly.
+- **Delete:** `delete_set` deletes one logged set and `delete_food_entry` deletes one food-log entry. `undo` and `undo_review_change` take back a change made in the chat, which can delete what it added.
+- **Pay:** none. No tool takes or makes payments.
+- **Change access:** `save_plan` asks you to sign in to Almost Fire, or make a free account, which lets ChatGPT or Claude use your account until you disconnect it. No tool changes who else can see your account.
+- **Add or edit your own records:** `save_plan`, `log_set`, `edit_set`, `log_cardio`, `log_weight`, `log_foods`, `record_checkin`, `move_session`, `swap_exercise`, `update_session`, `set_training_days`. Most changes come back with Undo; a saved plan doesn't.
 
 ## What it connects to and sends
 
@@ -46,7 +44,7 @@ The plugin connects to one server, `https://strength.almostfire.com/api/mcp`, ru
 - Without an account, a plan request sends the answers you give (days a week, goal, equipment, anything to protect) and an exercise lookup sends the exercise's name. Almost Fire doesn't keep them.
 - With your account, the connector reads and changes only your own Almost Fire account, after you sign in to Almost Fire and allow the app. What you ask for (your plan, sessions, sets, food, weigh-ins and progress, and the meal photos you send) goes to ChatGPT or Claude to answer you. Apple Health numbers never go.
 - Meal photos you share are read by Almost Fire's AI model providers, the same way the Almost Fire app reads them.
-- Disconnect Almost Fire in ChatGPT's or Claude's settings at any time.
+- Disconnect Almost Fire in ChatGPT or Claude at any time.
 
 Privacy policy: https://strength.almostfire.com/privacy. Terms: https://strength.almostfire.com/terms.
 
