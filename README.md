@@ -37,6 +37,10 @@ Most tools only read your own Almost Fire account. In plain words, here is every
 - **Change access:** `save_plan` asks you to sign in to Almost Fire, or make a free account, which lets ChatGPT or Claude use your account until you disconnect it. No tool changes who else can see your account.
 - **Add or edit your own records:** `save_plan`, `log_set`, `edit_set`, `log_cardio`, `log_weight`, `log_foods`, `record_checkin`, `move_session`, `swap_exercise`, `update_session`, `set_training_days`. Most changes come back with Undo; a saved plan doesn't.
 
+## Another AI model reads meal photos
+
+When you use `read_meal_photo`, your photo is passed to another AI model that writes the food estimate you see: an OpenAI model (run by OpenAI), or for foods you have logged before sometimes Google's Gemini (run by Google). Almost Fire sends the photo to them and shows you their estimate to check before anything is logged. Every other tool answers from Almost Fire's own rules and your own records.
+
 ## What it connects to and sends
 
 The plugin connects to one server, `https://strength.almostfire.com/api/mcp`, run by Almost Fire.
