@@ -46,7 +46,7 @@ The plugin connects to one server, `https://strength.almostfire.com/api/mcp`, ru
 - Meal photos you share are read by Almost Fire's AI model providers, the same way the Almost Fire app reads them.
 - Disconnect Almost Fire in ChatGPT or Claude at any time.
 
-Privacy policy: https://strength.almostfire.com/privacy. Terms: https://strength.almostfire.com/terms.
+Read the [privacy policy](https://strength.almostfire.com/privacy) and the [terms](https://strength.almostfire.com/terms).
 
 ## Support
 
